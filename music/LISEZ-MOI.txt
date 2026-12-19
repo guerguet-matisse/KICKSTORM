@@ -1,0 +1,4 @@
+Copie tes MP3 (ou OGG / WAV) ici.
+Astuce : mets le BPM dans le nom du fichier pour une synchro parfaite.
+Exemple : "Artiste - Titre 155bpm.mp3"
+Sinon, utilise la touche TAP dans le jeu pour regler le BPM (il est memorise).
