@@ -1,113 +1,171 @@
-# KICKSTORM
+<div align="center">
 
-Simulateur de DJ hardtechno en 3D (Godot 4.8).
+<img src="assets/brand/wordmark.png" alt="KICKSTORM" width="520">
 
-## Lancer
-- **Sans Godot** : double-clique sur `KICKSTORM.exe`.
-- **Avec Godot** : Importer → `project.godot` → **F5**.
+### Simulateur de carrière de DJ hardtechno en 3D
 
-Le premier lancement prépare les sons (environ 10 s), les suivants sont instantanés.
+Mixe en direct, fais bouger des foules de 80 000 personnes et passe du Rex Club au n°1 mondial.
 
-## Musique
-Copie tes MP3 / OGG / WAV dans `music/`, puis menu **Musique → Recharger et analyser**.
-Le BPM et le premier temps sont détectés automatiquement (sinon : nom `Titre 155bpm.mp3` ou TAP en jeu).
+![Godot](https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white)
+![GDScript](https://img.shields.io/badge/GDScript-100%25-355570)
+![Plateforme](https://img.shields.io/badge/plateforme-Windows-0078D6?logo=windows&logoColor=white)
+![Version](https://img.shields.io/badge/version-14-E0303A)
+![Statut](https://img.shields.io/badge/statut-en%20développement-F2B33D)
 
-## Touches
+</div>
+
+---
+
+![Set en direct](docs/screenshots/set-live.jpg)
+
+## Sommaire
+
+- [Présentation](#présentation)
+- [Fonctionnalités](#fonctionnalités)
+- [Captures d'écran](#captures-décran)
+- [Installation](#installation)
+- [Commandes](#commandes)
+- [Architecture technique](#architecture-technique)
+- [Qualité et tests](#qualité-et-tests)
+- [Crédits et licences](#crédits-et-licences)
+
+## Présentation
+
+**KICKSTORM** est un jeu de DJ en 3D, entièrement codé en GDScript avec Godot 4. Il réunit deux jeux en un :
+
+- **une vraie table de mix** : deux platines avec waveforms, calage du BPM, hot cues, boucles, effets et pads, jouable avec tes propres morceaux ;
+- **une simulation de carrière** : agenda, voyages, équipe, finances, réputation, rivalités et classement mondial.
+
+Chaque set est noté selon l'énergie de la foule, la propreté des transitions et l'impact des drops, et la foule réagit en temps réel.
+
+## Fonctionnalités
+
+### Mix en direct
+- 2 decks avec waveforms, synchronisation, tap BPM, nudge, roll et pré-écoute au casque
+- 4 hot cues et boucles de 1 à 8 temps par deck, 4 effets, 5 pads de show
+- Détection automatique du BPM et du premier temps sur tes MP3, OGG ou WAV
+- 14 morceaux hardtechno générés (acid, hoover, screech, industriel)
+- Studio de production avec de vrais samples CC0 : séquence de kick, lead, arrangement et export
+
+### Salles et foule
+- 22 salles et festivals inspirés de lieux réels (Rex Club, Berghain, Tresor, Bassiani, Printworks, Awakenings…) dans 18 villes, avec leurs **vraies capacités**
+- Jusqu'à **45 000 personnages animés sur le GPU** (danse, sauts, headbang), le reste de la foule en version simplifiée
+- Circle pits et wall of death au moment des drops
+- Lumières, brouillard volumétrique, lasers, CO2, pyrotechnie, hologramme, show de drones
+- Caméra « Réalisateur » avec transitions douces et sans traverser les murs
+
+### Carrière
+- Offres de dates, tournées de 10 dates, saisons (Ibiza l'été, clubs l'hiver)
+- B2B à 2, 3 ou 4 DJ, collabs, relations, messages des autres DJ, ennemi juré et battles
+- Top 100 DJ Mag, interviews (Boiler Room, Mixmag, BBC Radio 1…), réseaux sociaux, fan-clubs
+- Équipe, santé (sommeil, alimentation, forme), fatigue et burn-out, sets marathon de 23 h à 7 h
+- Véhicules, location, maisons, investissements, matériel de show
+- Masques et tenues de scène, sets secrets, affiches de festival générées
+- Moments scénarisés : la porte du Berghain, la dernière nuit du Printworks, un closing au lever du soleil…
+- Événements aléatoires : orage, fan sur scène, coupure de courant, police
+- 26 succès
+
+## Captures d'écran
+
+| Foule animée | Écran de résultats | Menu de carrière |
+|:---:|:---:|:---:|
+| ![Foule](docs/screenshots/foule.jpg) | ![Résultats](docs/screenshots/resultats.jpg) | ![Menu](docs/screenshots/menu.jpg) |
+
+## Installation
+
+### Version prête à jouer (Windows)
+1. Télécharge `KICKSTORM.exe` depuis les [Releases](../../releases).
+2. Lance-le. Le premier démarrage prépare les sons (environ 10 s).
+
+### Depuis les sources
+1. Installe [Godot 4.8](https://godotengine.org/download).
+2. Clone le dépôt :
+   ```bash
+   git clone https://github.com/guerguet-matisse/kickstorm.git
+   ```
+3. Dans Godot : **Importer** → `project.godot` → **F5**.
+
+### Ajouter ta musique
+Copie tes fichiers dans `music/`, puis va dans **Musique → Recharger et analyser**.
+Si la détection du BPM se trompe, nomme le fichier `Titre 155bpm.mp3` ou utilise TAP en jeu.
+
+## Commandes
+
 | Deck A | Deck B | Action |
-|---|---|---|
+|:---:|:---:|---|
 | A | U | Play / Pause |
 | Z | I | Cue |
 | E | O | Sync |
 | R | P | Tap BPM |
-| Q | J | Coupe les basses |
+| Q | J | Couper les basses |
 | S / D | K / L | Nudge |
 | T (maintenir) | M (maintenir) | Roll |
 | G | H | Casque (pré-écoute) |
 | 1 2 3 4 | 7 8 9 0 | Hot cues (Maj = effacer) |
-| F1 F2 F3 F4 | F5 F6 F7 F8 | Boucles 1 / 2 / 4 / 8 temps |
+| F1 à F4 | F5 à F8 | Boucles 1 / 2 / 4 / 8 temps |
 
-Pads : W sirène · X airhorn · C cris · B laser · N impact
-Flèches : crossfader · V : caméra · Tab : aide · Échap : pause
+| Touche | Action |
+|:---:|---|
+| W X C B N | Pads : sirène, airhorn, cris, laser, impact |
+| ← → | Crossfader |
+| V | Changer de caméra |
+| Entrée | Accepter le rappel en fin de set |
+| Espace | Réagir aux incidents |
+| Y | Boire (sets marathon) |
+| Tab | Aide |
+| F11 / Alt+Entrée | Plein écran / fenêtré |
+| Échap | Pause |
 
-## Carrière
-- Agenda d'offres, carte du monde (11 villes, chacune avec son goût musical), voyages
-- Véhicules (voiture, van, tour bus, jet), fatigue, burn-out, logement
-- Manager, équipe (éclairagiste, ingé son, community manager, tour manager)
-- Fans, top 100 mondial, rivaux, battles, interviews presse
-- Sortie de tes propres morceaux (single, EP, album), charts
-- Sponsors, merch, météo et saisons
+## Architecture technique
 
-## Contenu
-- 14 morceaux générés (acid, hoover, screech, industriel) avec intro, breakdown et drop
-- Waveforms, hot cues, boucles, roll, casque, 4 effets, 5 pads
-- La foule détecte les drops, arrive et repart selon l'énergie
-- 7 salles, 9 équipements, 14 succès, classement, tutoriel
-- Jeu de lumière qui change de scène, brouillard volumétrique, CO2, pyro, confettis
-- 5 caméras
+Tout le jeu est construit en code depuis une scène unique, sans assets 3D externes.
 
-## Version 7 : refonte visuelle « Broadcast festival premium »
-- Nouvelle identité : logo KICKSTORM, icône, écran de chargement avec astuces.
-- Menu principal en barre latérale avec icônes, en-tête de statistiques, transitions et sons d'interface.
-- HUD de set façon retransmission TV (pastille LIVE, énergie, combo).
-- Écran de résultats avec note S/A/B/C/D animée.
-- Caméra « Réalisateur » par défaut (plans automatiques, flou de profondeur) ; V pour changer.
-- Textures HD (béton, brique, métal, bois, sol, herbe, sable), étalonnage couleur et palettes de lumière propres à chaque salle.
-- Détails de salle : affiches, bars, barrières, régie, panneaux de sortie, tours de délai.
-- Personnages retravaillés (corps, visages, mains).
+```
+KICKSTORM/
+├── main.tscn              Scène racine
+├── scripts/
+│   ├── main.gd            Menus, navigation, écrans de résultats
+│   ├── game_state.gd      Autoload : données, sauvegarde, réglages
+│   ├── career.gd          Systèmes de carrière (offres, économie, relations…)
+│   ├── gig.gd             Set en direct : console, notation, incidents
+│   ├── deck.gd            Lecture, BPM, cues, boucles
+│   ├── synth.gd           Génération des morceaux et du studio
+│   ├── club.gd            Salles 3D, lumières, caméra Réalisateur
+│   ├── crowd.gd           Foule (MultiMesh + shaders GPU), circle pits
+│   ├── show_fx.gd         Effets de show (lasers, CO2, drones…)
+│   ├── venues.gd          Décors et palettes par salle
+│   ├── dj_model.gd        Personnage du DJ, masques et tenues
+│   └── ui_theme.gd        Thème « Broadcast », infobulles
+├── assets/                Polices, icônes, textures, samples, logo
+└── music/                 Tes morceaux
+```
 
-## Licences des ressources
-- Polices Barlow Condensed et Inter : SIL Open Font License (assets/fonts).
-- Icônes Lucide : licence ISC (assets/LICENSE_Lucide_icons_ISC.txt).
-- Textures, affiches, logo : générés pour le projet.
+Points techniques :
+- **Foule** : `MultiMesh` pour les personnages proches, shader de vertex qui anime des humanoïdes low-poly par instance (rythme, énergie, drops) pour des dizaines de milliers de spectateurs.
+- **Audio** : synthèse procédurale des morceaux, samples PCM bruts chargés à l'exécution, analyse BPM et premier temps.
+- **Interface** : thème entièrement en code, mise à l'échelle `canvas_items`, taille d'interface réglable de 80 à 110 %.
 
-## Version 8
-- DJ et collabs : relations avec les autres DJ (Ennemi → Ami proche), messages et dîners, morceaux en collab, b2b joués à deux (vous enchaînez chacun votre tour), soirées en duo, offres de dates en b2b.
-- Investissements : bar, parts de festival, appartement locatif, ton club, bourse fictive.
-- Véhicules : moto, Sprinter, voiture de sport, hélicoptère, yacht, et location à la semaine.
-- Maisons à acheter : Amsterdam, Tokyo, Berlin, château.
-- Matériel de show : canons à bulles, jets CO2, lasers robotisés, cascade d'étincelles, kinetic lights, mur de flammes, hologramme, show de drones.
-- Foule à l'échelle des vraies capacités, animations du DJ (dont une spéciale à chaque drop) et 8 visuels LED.
+## Qualité et tests
 
-## Version 9
-- Rappel : si la foule est chaude en fin de set, elle réclame un dernier morceau (ENTRÉE pour l'accepter).
-- Tournées de 10 dates avec bonus de série, médias (Radio FG, HÖR, Boiler Room, Arte, BBC Radio 1, Mixmag), cérémonie annuelle du Top 100 DJ Mag.
-- Ennemi juré : clashs, dates volées, sabotage, battle de revanche.
-- Studio de production : séquence de kick, vrais samples CC0, lead, arrangement ; le morceau est enregistré dans le dossier musique. Demandes de remix payées selon la note.
-- Messages des autres DJ (onglet Messages) : invitations, b2b, afters, demandes de conseils, clashs.
-- Nouvelles villes et salles : Lyon (Nuits Sonores, La Sucrière), Bruxelles (Fuse), Tbilissi (Bassiani), Mexico (Patrick Miller), São Paulo (D-Edge).
-- Événements en set : orage (envoie un drop !), fan sur scène (ESPACE), police (ESPACE pour négocier).
-- Économie de saison : Ibiza x1,7 l'été, clubs mieux payés l'hiver, prix des voyages selon la saison.
-- Samples : Stargate Sample Pack, CC0 (assets/samples).
+Le projet a été vérifié avec des tests automatiques en mode headless :
+- 45 sets couvrant toutes les salles, tous les modes et chaque incident
+- 900 clics aléatoires dans tous les menus
+- 4 carrières simulées de 900 jours avec des actions aléatoires
+- Équilibrage validé sur des carrières de 1 000 jours (un bon DJ atteint le n°1 vers le jour 600)
 
-## Version 10
-- Closings de festival en B2B à 3 ou 4 DJ : chacun son tour aux platines.
-- Réseaux sociaux (onglet Réseaux) : clips de tes sets, stories, annonces, posts provocateurs ; posts viraux.
-- Fans : photos, autographes, fan-clubs par ville (bonus d'énergie quand tu joues dans leur ville).
-- Santé : sommeil, alimentation (régime), forme (sport, salle) ; joue sur l'énergie et la récupération.
-- Sets marathon (23 h - 7 h) au Berghain, Tresor, Bassiani… : fatigue en direct, touche Y pour boire.
+L'historique détaillé des versions est dans [CHANGELOG.md](CHANGELOG.md).
 
-## Version 11
-- Son de la foule : ambiance qui suit l'énergie, clameur sur les drops, « OH ! » sur chaque temps des montées, huées si le calage déraille, sifflets quand ça tape fort (sons générés pour le jeu).
-- Équilibrage complet testé sur des carrières simulées de 1 000 jours : la réputation dépend davantage de la qualité des sets (un bon DJ devient n°1 vers le jour 600, un DJ moyen vers le jour 850) ; santé qui tend vers tes habitudes au lieu de chuter.
-- Moments uniques : la porte du Berghain, la dernière nuit du Printworks (le club ferme ensuite), ton premier closing au lever du soleil, le retour à la maison au Rex Club, le b2b avec ton idole n°1 mondial.
+## Crédits et licences
 
-## Version 12
-- Plein écran sans la barre de Windows (par défaut), F11 ou Alt+Entrée pour basculer, réglage dans Options.
-- Circle pits et wall of death : la foule s'écarte pendant les longues montées puis se rentre dedans au drop.
-- Masques (cagoule, masque LED, casque chromé, masque à gaz, crâne néon) et tenues de scène ; après 8 sets masqué, ton masque devient ta signature (+15 % de fans).
-- Sets secrets : annoncé comme « Invité surprise », la foule doit te reconnaître (ton morceau, 2 drops, ou ton masque signature).
-- Affiches de festival générées : ton nom grossit avec ton classement ; panneau géant dans les festivals.
+**Conception :** Matisse Guerguet, avec l'assistance de Claude (Anthropic).
 
-## Version 13
-- Son de foule : uniquement une clameur de stade sur les drops (sans sifflets).
-- Caméra Réalisateur avec transitions douces entre les plans ; aucune caméra ne traverse plus les murs.
-- Foule plus variée : débardeurs, t-shirts, manches longues, shorts, cheveux longs, casquettes, chignons, crêtes, crânes rasés, capuches, sacs à dos, silhouettes plus ou moins larges, tenues fluo.
-- Infobulles : survole une statistique, un onglet, un bouton ou un réglage de la table de mix pour savoir à quoi il sert.
+| Ressource | Licence |
+|---|---|
+| Polices Barlow Condensed et Inter | SIL Open Font License (`assets/fonts`) |
+| Icônes Lucide | ISC (`assets/LICENSE_Lucide_icons_ISC.txt`) |
+| Samples Stargate Sample Pack | CC0 (`assets/samples`) |
+| Textures, affiches, logo, sons de foule | Créés pour le projet |
 
-## Version 13.1 (chasse aux bugs)
-- Tests automatiques : 45 sets (toutes les salles, tous les modes, b2b, closings, marathon, set secret, moments, battles, chaque incident, rappel), 900 clics au hasard dans tous les menus, 4 carrières de 900 jours avec actions au hasard, 7 productions studio extrêmes.
-- Corrigé : hologramme mal construit dans les clubs à plafond bas ; un morceau sans kick obtenait une très bonne note ; morceaux trop courts au studio (minimum 12 mesures) ; accents supprimés des titres et caractères interdits possibles dans le nom de fichier.
+Les noms de clubs, festivals et médias réels servent seulement de décor : le jeu n'est affilié à aucun d'entre eux.
 
-## Version 14
-- Toute la foule est animée : jusqu'à 45 000 vrais petits personnages (tête, bras, jambes) qui dansent, sautent, headbanguent et lèvent les bras, animés par la carte graphique ; seuls les plus lointains restent simplifiés.
-- Interfaces recalibrées : barre latérale qui tient dans l'écran, textes longs qui passent à la ligne, table de mix plus compacte, fenêtre (mode fenêtré) à la taille de ton écran, réglage « Taille de l'interface » (80 à 110 %) dans Options.
+© 2026 Matisse Guerguet. Tous droits réservés.
