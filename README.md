@@ -10,6 +10,7 @@ Mixe en direct, fais bouger des foules de 80 000 personnes et passe du Rex Club 
 ![GDScript](https://img.shields.io/badge/GDScript-100%25-355570)
 ![Plateforme](https://img.shields.io/badge/plateforme-Windows-0078D6?logo=windows&logoColor=white)
 ![Version](https://img.shields.io/badge/version-14-E0303A)
+[![Télécharger](https://img.shields.io/badge/télécharger-KICKSTORM.exe-2ea043?logo=github)](https://github.com/guerguet-matisse/kickstorm/releases/latest/download/KICKSTORM.exe)
 ![Statut](https://img.shields.io/badge/statut-en%20développement-F2B33D)
 
 </div>
@@ -74,7 +75,7 @@ Chaque set est noté selon l'énergie de la foule, la propreté des transitions 
 ## Installation
 
 ### Version prête à jouer (Windows)
-1. Télécharge `KICKSTORM.exe` depuis les [Releases](../../releases).
+1. Télécharge **[KICKSTORM.exe](https://github.com/guerguet-matisse/kickstorm/releases/latest/download/KICKSTORM.exe)** (dernière version, 119 Mo) ou consulte les [Releases](../../releases).
 2. Lance-le. Le premier démarrage prépare les sons (environ 10 s).
 
 ### Depuis les sources
